@@ -4,13 +4,11 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
 }
 
 enum Role {
@@ -37,32 +35,32 @@ enum MediaType {
 }
 
 model User {
-  id          Int               @id @default(autoincrement())
-  email       String            @unique
-  password    String
-  role        Role              @default(VISITOR)
-  createdAt   DateTime          @default(now())
-  updatedAt   DateTime          @updatedAt
-  favorites   FavoriteArtifact[]
-  history     ArtifactView[]
+  id        Int                @id @default(autoincrement())
+  email     String             @unique
+  password  String
+  role      Role               @default(VISITOR)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  favorites FavoriteArtifact[]
+  history   ArtifactView[]
 }
 
 model Artifact {
-  id          Int        @id @default(autoincrement())
+  id          Int                @id @default(autoincrement())
   title       String
-  slug        String     @unique
+  slug        String             @unique
   description String?
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
   type        String?
   era         String?
   material    String?
   region      String?
   modelUrl    String?
-  images      String[]   @default([])
-  videos      String[]   @default([])
-  story       Story?
-  location    Location?
+  images      String[]           @default([])
+  videos      String[]           @default([])
+  favorites   FavoriteArtifact[]
+  views       ArtifactView[]
 }
 
 model Location {
@@ -76,46 +74,46 @@ model Location {
 }
 
 model Tour {
-  id          Int      @id @default(autoincrement())
-  title       String
-  slug        String   @unique
-  coverImage  String?
-  scenes      Scene[]
+  id         Int     @id @default(autoincrement())
+  title      String
+  slug       String  @unique
+  coverImage String?
+  scenes     Scene[]
 }
 
 model Scene {
-  id          Int      @id @default(autoincrement())
+  id          Int       @id @default(autoincrement())
   tourId      Int
-  tour        Tour     @relation(fields: [tourId], references: [id])
+  tour        Tour      @relation(fields: [tourId], references: [id])
   panoramaUrl String
   title       String?
   hotspots    Hotspot[]
 }
 
 model Hotspot {
-  id                Int         @id @default(autoincrement())
-  sceneId           Int
-  scene             Scene       @relation(fields: [sceneId], references: [id])
-  pitch             Float
-  yaw               Float
-  type              HotspotType
-  targetArtifactId  Int?
-  targetSceneId     Int?
+  id               Int         @id @default(autoincrement())
+  sceneId          Int
+  scene            Scene       @relation(fields: [sceneId], references: [id])
+  pitch            Float
+  yaw              Float
+  type             HotspotType
+  targetArtifactId Int?
+  targetSceneId    Int?
 }
 
 model Story {
-  id          Int       @id @default(autoincrement())
-  title       String
-  slug        String    @unique
-  content     String
-  audioUrl    String?
-  timeline    Json?
+  id       Int     @id @default(autoincrement())
+  title    String
+  slug     String  @unique
+  content  String
+  audioUrl String?
+  timeline Json?
 }
 
 model Event {
-  id          Int        @id @default(autoincrement())
+  id          Int       @id @default(autoincrement())
   title       String
-  slug        String     @unique
+  slug        String    @unique
   date        DateTime
   description String?
   location    String?
@@ -123,10 +121,10 @@ model Event {
 }
 
 model MediaItem {
-  id    Int       @id @default(autoincrement())
-  url   String
-  type  MediaType
-  tags  String[]  @default([])
+  id   Int       @id @default(autoincrement())
+  url  String
+  type MediaType
+  tags String[]  @default([])
 }
 
 model Feedback {
@@ -138,18 +136,19 @@ model Feedback {
 }
 
 model FavoriteArtifact {
-  userId    Int
-  user      User      @relation(fields: [userId], references: [id])
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id])
   artifactId Int
-  artifact  Artifact  @relation(fields: [artifactId], references: [id])
+  artifact   Artifact @relation(fields: [artifactId], references: [id])
+
   @@id([userId, artifactId])
 }
 
 model ArtifactView {
-  id        Int      @id @default(autoincrement())
-  userId    Int
-  user      User     @relation(fields: [userId], references: [id])
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id])
   artifactId Int
-  artifact  Artifact @relation(fields: [artifactId], references: [id])
-  viewedAt  DateTime @default(now())
+  artifact   Artifact @relation(fields: [artifactId], references: [id])
+  viewedAt   DateTime @default(now())
 }

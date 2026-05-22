@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint .",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@google/model-viewer": "^4.2.0",
@@ -18,7 +21,9 @@
     "@radix-ui/react-tabs": "^1.1.13",
     "@radix-ui/react-tooltip": "^1.2.8",
     "cesium": "^1.141.0",
+    "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
+    "lucide-react": "^0.552.0",
     "next": "16.2.6",
     "next-auth": "^4.24.14",
     "react": "19.2.4",
@@ -33,6 +38,7 @@
     "eslint-config-next": "16.2.6",
     "prisma": "^7.8.0",
     "tailwindcss": "^4",
+    "tsx": "^4.20.6",
     "typescript": "^5"
   }
 }
