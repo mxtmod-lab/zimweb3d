@@ -92,6 +92,9 @@ export const heritageLocations: HeritageLocation[] = [
     altitude: 15,
     description: "Điểm neo đậu và giao thương, nơi lưu giữ nhịp biển mỗi bình minh.",
     category: "Bến thuyền",
+    highlight: "Bình minh • Luồng ghe • Chợ cá sớm",
+    period: "1900–1965",
+    cameraHeight: 900,
   },
   {
     id: 2,
@@ -102,6 +105,9 @@ export const heritageLocations: HeritageLocation[] = [
     altitude: 18,
     description: "Không gian tín ngưỡng linh thiêng bảo trợ cộng đồng ngư dân.",
     category: "Tâm linh",
+    highlight: "Lễ Cầu Ngư • Hát bả trạo • Tín ngưỡng biển",
+    period: "1912–nay",
+    cameraHeight: 750,
   },
   {
     id: 3,
@@ -112,6 +118,9 @@ export const heritageLocations: HeritageLocation[] = [
     altitude: 10,
     description: "Không gian trưng bày hiện vật, ảnh tư liệu và lời kể của cư dân bản địa.",
     category: "Trưng bày",
+    highlight: "Hiện vật • Ảnh tư liệu • Audio ký ức",
+    period: "1988–nay",
+    cameraHeight: 650,
   },
 ];
 

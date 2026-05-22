@@ -18,6 +18,9 @@ export type HeritageLocation = {
   altitude?: number | null;
   description?: string | null;
   category: string;
+  highlight?: string;
+  period?: string;
+  cameraHeight?: number;
 };
 
 export type ArtifactCardData = {
