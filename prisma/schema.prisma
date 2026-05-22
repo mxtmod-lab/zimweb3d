@@ -1,0 +1,155 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  EDITOR
+  VISITOR
+}
+
+enum HotspotType {
+  ARTIFACT
+  SCENE
+}
+
+enum EventType {
+  NEWS
+  EVENT
+}
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  PDF
+  AUDIO
+}
+
+model User {
+  id          Int               @id @default(autoincrement())
+  email       String            @unique
+  password    String
+  role        Role              @default(VISITOR)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  favorites   FavoriteArtifact[]
+  history     ArtifactView[]
+}
+
+model Artifact {
+  id          Int        @id @default(autoincrement())
+  title       String
+  slug        String     @unique
+  description String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  type        String?
+  era         String?
+  material    String?
+  region      String?
+  modelUrl    String?
+  images      String[]   @default([])
+  videos      String[]   @default([])
+  story       Story?
+  location    Location?
+}
+
+model Location {
+  id          Int      @id @default(autoincrement())
+  name        String
+  slug        String   @unique
+  lat         Float
+  lng         Float
+  altitude    Float?
+  description String?
+}
+
+model Tour {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  coverImage  String?
+  scenes      Scene[]
+}
+
+model Scene {
+  id          Int      @id @default(autoincrement())
+  tourId      Int
+  tour        Tour     @relation(fields: [tourId], references: [id])
+  panoramaUrl String
+  title       String?
+  hotspots    Hotspot[]
+}
+
+model Hotspot {
+  id                Int         @id @default(autoincrement())
+  sceneId           Int
+  scene             Scene       @relation(fields: [sceneId], references: [id])
+  pitch             Float
+  yaw               Float
+  type              HotspotType
+  targetArtifactId  Int?
+  targetSceneId     Int?
+}
+
+model Story {
+  id          Int       @id @default(autoincrement())
+  title       String
+  slug        String    @unique
+  content     String
+  audioUrl    String?
+  timeline    Json?
+}
+
+model Event {
+  id          Int        @id @default(autoincrement())
+  title       String
+  slug        String     @unique
+  date        DateTime
+  description String?
+  location    String?
+  type        EventType
+}
+
+model MediaItem {
+  id    Int       @id @default(autoincrement())
+  url   String
+  type  MediaType
+  tags  String[]  @default([])
+}
+
+model Feedback {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String?
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model FavoriteArtifact {
+  userId    Int
+  user      User      @relation(fields: [userId], references: [id])
+  artifactId Int
+  artifact  Artifact  @relation(fields: [artifactId], references: [id])
+  @@id([userId, artifactId])
+}
+
+model ArtifactView {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  artifactId Int
+  artifact  Artifact @relation(fields: [artifactId], references: [id])
+  viewedAt  DateTime @default(now())
+}
